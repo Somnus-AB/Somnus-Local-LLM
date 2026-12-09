@@ -1,0 +1,594 @@
+/* Somnus design system — tokens + shared primitives (contract file: SPEC.md §11.5, SPEC-PHASE3.md §2).
+   Dark "Somnus" is the default theme; <html data-theme="light"> selects the inverted "Somnus Light".
+   Component CSS uses only these variables, so both themes follow automatically.
+   Visual rules: square corners, 1px white-alpha lines, Geist / Geist Mono, uppercase tracked mono labels. */
+
+:root,
+[data-theme='dark'] {
+  /* grounds */
+  --bg: #0a0a0a;
+  --bg-sidebar: #070707;
+  --bg-elevated: #111111;
+  --bg-overlay: #0d0d0d;
+  --bg-input: #0c0c0c;
+  --bg-hover: rgba(255, 255, 255, 0.04);
+  --bg-active: rgba(255, 255, 255, 0.08);
+  --bg-user-bubble: transparent;
+
+  /* lines */
+  --border: rgba(255, 255, 255, 0.08);
+  --border-mid: rgba(255, 255, 255, 0.12);
+  --border-input: rgba(255, 255, 255, 0.15);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --border-button: rgba(255, 255, 255, 0.3);
+  --border-focus: rgba(255, 255, 255, 0.4);
+  --border-hover: rgba(255, 255, 255, 0.6);
+  --border-dashed: rgba(255, 255, 255, 0.12);
+
+  /* text */
+  --text: #ffffff;
+  --text-prose: rgba(255, 255, 255, 0.85);
+  --text-secondary: rgba(255, 255, 255, 0.72);
+  --text-dim: rgba(255, 255, 255, 0.4);
+  --text-muted: rgba(255, 255, 255, 0.5);
+  --text-faint: rgba(255, 255, 255, 0.32);
+  --text-ghost: rgba(255, 255, 255, 0.18);
+
+  /* accent = the ink itself (white on black) */
+  --accent: #ffffff;
+  --accent-hover: #e6e6e6;
+  --accent-soft: rgba(255, 255, 255, 0.08);
+  --accent-contrast: #0a0a0a;
+
+  /* status colors — small dots, badges and diffs only */
+  --danger: #ff6b6b;
+  --danger-soft: rgba(255, 107, 107, 0.1);
+  --success: #7ee2a8;
+  --success-soft: rgba(126, 226, 168, 0.1);
+  --warning: #f0c674;
+  --warning-soft: rgba(240, 198, 116, 0.1);
+  --info: #9db3dc;
+  --info-soft: rgba(157, 179, 220, 0.1);
+
+  /* code */
+  --code-bg: #0c0c0c;
+  --code-text: #e6e6e6;
+  --diff-add-bg: rgba(126, 226, 168, 0.1);
+  --diff-add-text: #95e3b6;
+  --diff-del-bg: rgba(255, 107, 107, 0.1);
+  --diff-del-text: #ff9b9b;
+  --diff-hunk: #9db3dc;
+
+  /* chrome */
+  --scrollbar: rgba(255, 255, 255, 0.14);
+  --scrollbar-hover: rgba(255, 255, 255, 0.28);
+  --selection: rgba(255, 255, 255, 0.22);
+  --scrim: rgba(0, 0, 0, 0.62);
+  --shadow-sm: none;
+  --shadow-md: 0 18px 50px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 28px 90px rgba(0, 0, 0, 0.75);
+  --glow: 0 0 40px rgba(255, 255, 255, 0.25);
+  --glow-soft: 0 0 14px rgba(255, 255, 255, 0.35);
+
+  /* brand art: HudRing / MiniRing / Starfield / Horizon */
+  --ring-stroke: #ffffff;
+  --ring-inner-stroke: #f2f2f2;
+  --ring-glow: #ffffff;
+  --ring-glow-opacity: 0.72;
+  --ring-halo: #e9eefa;
+  --ring-halo-opacity: 0.5;
+  --ring-halo-far: #8da0c8;
+  --ring-disc-core: #000000;
+  --ring-disc-mid: #07080a;
+  --ring-disc-edge: #25272d;
+  --ring-tick: rgba(255, 255, 255, 0.16);
+  --ring-tick-major: rgba(255, 255, 255, 0.42);
+  --star: #ffffff;
+  --starfield-opacity: 1;
+  /* the ridges overlap: far + near ≈ 6 % white where both cover */
+  --horizon-far: rgba(255, 255, 255, 0.025);
+  --horizon-near: rgba(255, 255, 255, 0.035);
+
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg: #fafafa;
+  --bg-sidebar: #f3f3f3;
+  --bg-elevated: #ffffff;
+  --bg-overlay: #ffffff;
+  --bg-input: #ffffff;
+  --bg-hover: rgba(10, 10, 10, 0.04);
+  --bg-active: rgba(10, 10, 10, 0.07);
+  --bg-user-bubble: transparent;
+
+  --border: rgba(10, 10, 10, 0.09);
+  --border-mid: rgba(10, 10, 10, 0.13);
+  --border-input: rgba(10, 10, 10, 0.17);
+  --border-strong: rgba(10, 10, 10, 0.24);
+  --border-button: rgba(10, 10, 10, 0.34);
+  --border-focus: rgba(10, 10, 10, 0.5);
+  --border-hover: rgba(10, 10, 10, 0.72);
+  --border-dashed: rgba(10, 10, 10, 0.18);
+
+  --text: #0a0a0a;
+  --text-prose: rgba(10, 10, 10, 0.86);
+  --text-secondary: rgba(10, 10, 10, 0.72);
+  --text-dim: rgba(10, 10, 10, 0.46);
+  --text-muted: rgba(10, 10, 10, 0.56);
+  --text-faint: rgba(10, 10, 10, 0.4);
+  --text-ghost: rgba(10, 10, 10, 0.2);
+
+  --accent: #0a0a0a;
+  --accent-hover: #2a2a2a;
+  --accent-soft: rgba(10, 10, 10, 0.06);
+  --accent-contrast: #fafafa;
+
+  --danger: #c42b2b;
+  --danger-soft: rgba(196, 43, 43, 0.08);
+  --success: #17784a;
+  --success-soft: rgba(23, 120, 74, 0.09);
+  --warning: #8f5f00;
+  --warning-soft: rgba(143, 95, 0, 0.09);
+  --info: #3b5a8f;
+  --info-soft: rgba(59, 90, 143, 0.08);
+
+  --code-bg: #f3f3f3;
+  --code-text: #161616;
+  --diff-add-bg: rgba(23, 120, 74, 0.09);
+  --diff-add-text: #136b41;
+  --diff-del-bg: rgba(196, 43, 43, 0.08);
+  --diff-del-text: #ad2525;
+  --diff-hunk: #3b5a8f;
+
+  --scrollbar: rgba(10, 10, 10, 0.2);
+  --scrollbar-hover: rgba(10, 10, 10, 0.34);
+  --selection: rgba(10, 10, 10, 0.14);
+  --scrim: rgba(10, 10, 10, 0.3);
+  --shadow-sm: none;
+  --shadow-md: 0 14px 40px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 24px 70px rgba(0, 0, 0, 0.14);
+  --glow: none;
+  --glow-soft: none;
+
+  --ring-stroke: #0a0a0a;
+  --ring-inner-stroke: #0a0a0a;
+  --ring-glow: #0a0a0a;
+  --ring-glow-opacity: 0;
+  --ring-halo: #0a0a0a;
+  --ring-halo-opacity: 0;
+  --ring-halo-far: #0a0a0a;
+  --ring-disc-core: #fafafa;
+  --ring-disc-mid: #f6f6f6;
+  --ring-disc-edge: #ececec;
+  --ring-tick: rgba(10, 10, 10, 0.2);
+  --ring-tick-major: rgba(10, 10, 10, 0.5);
+  --star: #0a0a0a;
+  --starfield-opacity: 0.3;
+  --horizon-far: rgba(10, 10, 10, 0.02);
+  --horizon-near: rgba(10, 10, 10, 0.03);
+
+  color-scheme: light;
+}
+
+:root {
+  --font-sans: 'Geist Variable', Geist, 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Geist Mono Variable', 'Geist Mono', 'Cascadia Code', 'Cascadia Mono', Consolas, monospace;
+  --font-serif: var(--font-sans);
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --sidebar-width: 272px;
+  --content-max-width: 780px;
+  --header-height: 56px;
+  --transition: 140ms ease;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --eyebrow-tracking: 0.2em;
+}
+
+/* ───────── shared type utilities ───────── */
+
+/* Uppercase tracked section label ("LOCAL AI. ON YOUR MACHINE.") */
+.lc-eyebrow {
+  margin: 0;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: var(--eyebrow-tracking);
+  text-transform: uppercase;
+}
+
+/* Tiny bordered HUD box ("QWEN3.6", "01 CHAT") — works on span or button */
+.lc-hud-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 24px;
+  padding: 0 calc(10px - 0.2em) 0 10px;
+  border: 1px solid var(--border-mid);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+button.lc-hud-label {
+  cursor: pointer;
+  transition:
+    border-color var(--transition),
+    color var(--transition),
+    background var(--transition);
+}
+button.lc-hud-label:hover:not(:disabled) {
+  border-color: var(--border-hover);
+  background: var(--bg-hover);
+  color: var(--text);
+}
+.lc-hud-label[data-active] {
+  border-color: var(--border-focus);
+  color: var(--text);
+}
+
+/* Weight-300 display headline; <strong> inside gets the bold last line */
+.lc-display {
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+.lc-display strong,
+.lc-display b {
+  font-weight: 700;
+}
+
+.lc-arrow::after {
+  content: '→';
+  display: inline-block;
+  margin-left: 2px;
+  font-family: var(--font-sans);
+  font-size: 1.1em;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  transition: transform var(--transition);
+}
+.lc-arrow:hover:not(:disabled)::after {
+  transform: translateX(3px);
+}
+
+.lc-sep-dashed {
+  height: 0;
+  margin: 0;
+  border: 0;
+  border-top: 1px dashed var(--border-dashed);
+}
+
+.lc-dot {
+  display: inline-block;
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* ───────── shared primitives ───────── */
+
+.lc-popover {
+  min-width: 180px;
+  max-height: min(70vh, 520px);
+  padding: 4px;
+  overflow: auto;
+  border: 1px solid var(--border-mid);
+  border-radius: 0;
+  background: var(--bg-overlay);
+  color: var(--text);
+  box-shadow: var(--shadow-md);
+  font-size: 13px;
+}
+
+.lc-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.lc-menu-item:hover,
+.lc-menu-item[data-active='true'] {
+  background: var(--bg-active);
+}
+.lc-menu-item[aria-disabled='true'] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.lc-menu-sep {
+  height: 0;
+  margin: 4px 0;
+  border-top: 1px solid var(--border);
+  background: none;
+}
+.lc-menu-label {
+  padding: 9px 10px 6px;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.lc-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--scrim);
+  backdrop-filter: blur(3px);
+  animation: lc-fade-in 140ms ease;
+}
+.lc-modal {
+  display: flex;
+  flex-direction: column;
+  max-width: 100%;
+  max-height: calc(100vh - 48px);
+  border: 1px solid var(--border-mid);
+  border-radius: 0;
+  background: var(--bg-overlay);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+  animation: lc-pop-in 160ms var(--ease-out);
+}
+.lc-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 12px 14px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.lc-modal-header h2 {
+  margin: 0;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+.lc-modal-body {
+  padding: 16px 20px 18px;
+  overflow: auto;
+}
+.lc-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+}
+
+.lc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--border-button);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background var(--transition),
+    border-color var(--transition),
+    color var(--transition);
+}
+.lc-btn:hover:not(:disabled) {
+  border-color: var(--border-hover);
+  background: var(--bg-hover);
+}
+.lc-btn:active:not(:disabled) {
+  background: var(--bg-active);
+}
+.lc-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.lc-btn-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+.lc-btn-primary:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: transparent;
+  color: var(--text);
+}
+.lc-btn-primary:active:not(:disabled) {
+  background: var(--bg-active);
+}
+.lc-btn-danger {
+  border-color: color-mix(in srgb, var(--danger) 45%, transparent);
+  color: var(--danger);
+}
+.lc-btn-danger:hover:not(:disabled) {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+.lc-btn-ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-muted);
+}
+.lc-btn-ghost:hover:not(:disabled) {
+  border-color: var(--border-mid);
+  background: transparent;
+  color: var(--text);
+}
+.lc-btn-lg {
+  gap: 10px;
+  height: 46px;
+  padding: 0 24px;
+  font-size: 14px;
+}
+.lc-btn-mono {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.lc-icon-btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background var(--transition),
+    border-color var(--transition),
+    color var(--transition);
+}
+.lc-icon-btn:hover:not(:disabled) {
+  border-color: var(--border-mid);
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.lc-input {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--border-input);
+  border-radius: 0;
+  background: var(--bg-input);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color var(--transition);
+}
+.lc-input::placeholder {
+  color: var(--text-faint);
+}
+.lc-input:hover:not(:disabled):not(:focus) {
+  border-color: var(--border-strong);
+}
+.lc-input:focus {
+  border-color: var(--border-focus);
+  box-shadow: none;
+}
+textarea.lc-input {
+  height: auto;
+  padding: 9px 10px;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.lc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 calc(7px - 0.12em) 0 7px;
+  border: 1px solid var(--border-mid);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.lc-kbd {
+  display: inline-block;
+  padding: 0 5px;
+  border: 1px solid var(--border-mid);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 16px;
+  letter-spacing: 0.04em;
+}
+
+@keyframes lc-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes lc-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes lc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes lc-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes lc-scan {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}

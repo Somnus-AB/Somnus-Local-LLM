@@ -1,0 +1,399 @@
+/* Somnus brand art — Logo, HudRing, MiniRing, Starfield, Horizon, IntroOverlay (components/brand).
+   Colors come from the --ring-*, --star and --horizon-* tokens (tokens.css). */
+
+/* ───────────────────────────── logo ───────────────────────────── */
+
+.lc-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  color: var(--text);
+  user-select: none;
+}
+.lc-logo-mark {
+  flex: none;
+  overflow: visible;
+}
+.lc-logo-mark-outer {
+  fill: none;
+  stroke: var(--text-faint);
+  stroke-width: 1.2;
+}
+.lc-logo-mark-inner {
+  fill: none;
+  stroke: var(--text-secondary);
+  stroke-width: 1.3;
+}
+.lc-logo-text {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+  white-space: nowrap;
+}
+.lc-logo-word {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.15em;
+}
+.lc-logo-sub {
+  overflow: hidden;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.22em;
+  text-overflow: ellipsis;
+}
+
+/* ───────────────────────────── ring gradients (shared by HudRing + intro) ───────────────────────────── */
+
+.lc-ring-halo-start {
+  stop-color: var(--ring-halo);
+  stop-opacity: 0;
+}
+.lc-ring-halo-peak {
+  stop-color: var(--ring-halo);
+  stop-opacity: var(--ring-halo-opacity);
+}
+.lc-ring-halo-tail {
+  stop-color: var(--ring-halo-far);
+  stop-opacity: calc(var(--ring-halo-opacity) * 0.4);
+}
+.lc-ring-halo-end {
+  stop-color: var(--ring-halo-far);
+  stop-opacity: 0;
+}
+.lc-ring-disc-core {
+  stop-color: var(--ring-disc-core);
+}
+.lc-ring-disc-mid {
+  stop-color: var(--ring-disc-mid);
+}
+.lc-ring-disc-edge {
+  stop-color: var(--ring-disc-edge);
+}
+
+/* ───────────────────────────── HUD ring ───────────────────────────── */
+
+.lc-hudring {
+  position: relative;
+  flex: none;
+  width: min(var(--lc-ring-size, 440px), var(--lc-ring-max, 100%));
+  aspect-ratio: 1 / 1;
+  user-select: none;
+}
+.lc-hudring-svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.lc-hudring-ticks line {
+  stroke: var(--ring-tick);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.lc-hudring-ticks line.is-major {
+  stroke: var(--ring-tick-major);
+}
+.lc-hudring[data-spinning] .lc-hudring-ticks {
+  transform-origin: 0 0;
+  animation: lc-spin 90s linear infinite;
+}
+.lc-hudring-glow {
+  fill: none;
+  stroke: var(--ring-glow);
+  stroke-width: 8;
+  opacity: var(--ring-glow-opacity);
+  animation: lc-ring-breathe 7s ease-in-out infinite;
+}
+.lc-hudring-outer {
+  fill: none;
+  stroke: var(--ring-stroke);
+  stroke-width: 2.4;
+}
+.lc-hudring-inner {
+  fill: none;
+  stroke: var(--ring-inner-stroke);
+  stroke-width: 2;
+}
+.lc-hudring-core {
+  fill: var(--ring-disc-core);
+}
+.lc-hudring-leader {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  transition: stroke var(--transition);
+}
+.lc-hudring-leader[data-active] {
+  stroke: var(--border-hover);
+}
+@keyframes lc-ring-breathe {
+  0%,
+  100% {
+    opacity: var(--ring-glow-opacity);
+  }
+  50% {
+    opacity: calc(var(--ring-glow-opacity) * 0.62);
+  }
+}
+
+.lc-hudring-label {
+  position: absolute;
+  z-index: 1;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  transform: translate(6px, -50%);
+}
+.lc-hudring-label.is-left {
+  transform: translate(calc(-100% - 6px), -50%);
+}
+.lc-hudring-label-index {
+  color: var(--text-faint);
+  letter-spacing: 0.08em;
+}
+.lc-hudring-label[data-active] .lc-hudring-label-index {
+  color: var(--text-muted);
+}
+.lc-hudring-label[data-active]::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  margin-right: -2px;
+  border-radius: 50%;
+  background: var(--text);
+  box-shadow: var(--glow-soft);
+}
+
+/* ───────────────────────────── mini ring ───────────────────────────── */
+
+.lc-miniring {
+  display: inline-block;
+  flex: none;
+  overflow: visible;
+  color: inherit;
+  vertical-align: middle;
+}
+.lc-miniring-ticks line {
+  stroke: currentColor;
+  stroke-width: 1.4;
+  opacity: 0.4;
+}
+.lc-miniring-ticks line.is-major {
+  opacity: 1;
+}
+.lc-miniring-core {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+.lc-miniring[data-spinning] .lc-miniring-ticks {
+  transform-origin: 0 0;
+  animation: lc-spin 2.4s linear infinite;
+}
+
+/* ───────────────────────────── starfield & horizon ───────────────────────────── */
+
+.lc-starfield {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: var(--star);
+  opacity: var(--starfield-opacity);
+  pointer-events: none;
+}
+
+.lc-horizon {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: block;
+  width: 100%;
+  height: clamp(70px, 17%, 180px);
+  pointer-events: none;
+}
+.lc-horizon-far {
+  fill: var(--horizon-far);
+}
+.lc-horizon-near {
+  fill: var(--horizon-near);
+}
+
+/* ───────────────────────────── intro overlay (browser mode) ───────────────────────────── */
+
+.lc-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  overflow: hidden;
+  background: var(--bg);
+  cursor: pointer;
+  user-select: none;
+  transition: opacity 500ms ease;
+}
+.lc-intro[data-phase='leaving'] {
+  opacity: 0;
+  pointer-events: none;
+}
+.lc-intro > .lc-starfield {
+  animation: lc-fade-in 900ms ease both;
+}
+.lc-intro-stage {
+  position: absolute;
+  inset: 0;
+  transition:
+    transform 700ms var(--ease-out),
+    filter 700ms ease;
+}
+.lc-intro[data-phase='leaving'] .lc-intro-stage {
+  transform: scale(1.06);
+  filter: blur(2px);
+}
+.lc-intro-ring {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  width: 54vmin;
+  height: 54vmin;
+  transform: translate(-50%, -50%);
+}
+.lc-intro-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.lc-intro-halo {
+  opacity: 0;
+  transform-origin: 0 0;
+  animation: lc-intro-halo-in 1300ms var(--ease-out) 850ms forwards;
+}
+.lc-intro-draw {
+  fill: none;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.lc-intro-outer {
+  stroke: var(--ring-stroke);
+  stroke-width: 2.2;
+  animation: lc-intro-draw 1200ms cubic-bezier(0.65, 0, 0.35, 1) 150ms forwards;
+}
+.lc-intro-inner {
+  stroke: var(--ring-inner-stroke);
+  stroke-width: 1.8;
+  animation: lc-intro-draw 950ms cubic-bezier(0.65, 0, 0.35, 1) 450ms forwards;
+}
+.lc-intro-glow {
+  fill: none;
+  stroke: var(--ring-glow);
+  stroke-width: 7;
+  opacity: 0;
+  animation: lc-intro-glow-in 1000ms ease 950ms forwards;
+}
+.lc-intro-ticks {
+  opacity: 0;
+  transform-origin: 0 0;
+  animation:
+    lc-fade-in 1000ms ease 1000ms forwards,
+    lc-spin 140s linear 1000ms infinite;
+}
+.lc-intro-ticks line {
+  stroke: var(--ring-tick);
+  stroke-width: 0.8;
+}
+.lc-intro-ticks line.is-major {
+  stroke: var(--ring-tick-major);
+  stroke-width: 1.2;
+}
+.lc-intro-title {
+  position: absolute;
+  top: calc(44% + 27vmin + 5.5vmin);
+  left: 0;
+  right: 0;
+  color: var(--text);
+  font-size: 21px;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 0.9em;
+  text-indent: 0.9em;
+  opacity: 0;
+  animation: lc-intro-title 1100ms var(--ease-out) 1050ms forwards;
+}
+.lc-intro-sub {
+  position: absolute;
+  top: calc(44% + 27vmin + 5.5vmin + 36px);
+  left: 0;
+  right: 0;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  text-align: center;
+  letter-spacing: 0.55em;
+  text-indent: 0.55em;
+  opacity: 0;
+  animation: lc-fade-in 800ms ease 1400ms forwards;
+}
+.lc-intro-skip {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  opacity: 0;
+  animation: lc-fade-in 600ms ease 700ms forwards;
+}
+@keyframes lc-intro-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes lc-intro-glow-in {
+  to {
+    opacity: var(--ring-glow-opacity);
+  }
+}
+@keyframes lc-intro-halo-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes lc-intro-title {
+  from {
+    opacity: 0;
+    letter-spacing: 0.9em;
+    text-indent: 0.9em;
+  }
+  to {
+    opacity: 1;
+    letter-spacing: 0.42em;
+    text-indent: 0.42em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lc-hudring[data-spinning] .lc-hudring-ticks,
+  .lc-hudring-glow,
+  .lc-miniring[data-spinning] .lc-miniring-ticks {
+    animation: none;
+  }
+  .lc-intro,
+  .lc-intro * {
+    animation-duration: 1ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+}

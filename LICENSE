@@ -1,0 +1,25 @@
+Copyright (c) 2026 the Somnus AI DevTool authors. All rights reserved.
+
+Somnus AI DevTool is free of charge: anyone may download, install and use it at no cost, for personal or business
+use, under the end-user licence agreement in resources/legal/EULA.txt (shown during installation and in
+Settings -> About). That agreement is the licence for everything in this repository.
+
+The source code is published so that anyone can see what the software does. You may read it, and you may build the
+software from it for your own use. It is NOT open source. Without written permission from the authors you may not:
+
+  - sell, rent or sublicense the software or its source code, or charge others for it;
+  - distribute copies of the software or its source code, in original or changed form, or host them for download
+    elsewhere;
+  - publish a changed version, or use the source code or parts of it in other software, products or services;
+  - remove copyright or licence notices, or present the software or a changed version as made or supported by its
+    authors.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND AND WITHOUT SUPPORT. YOU USE IT AT YOUR OWN RISK.
+TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE AUTHORS ARE NOT LIABLE FOR ANY DAMAGE OR LOSS ARISING FROM THE SOFTWARE,
+ITS SOURCE CODE, ITS OUTPUT, OR ANY USE OR MISUSE OF THEM. See the agreement for the full terms.
+
+The software does not collect or send any data to its authors. It is independent and not made or endorsed by
+Ollama, Anthropic, Microsoft, OpenAI or any other company whose products or models it can work with.
+
+Open-source components included in the application keep their own licences; see
+resources/legal/THIRD-PARTY-NOTICES.txt.

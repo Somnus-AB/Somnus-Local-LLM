@@ -1,0 +1,34 @@
+# Builds the macOS installers on a GitHub-hosted Mac (Apple's tools only run on macOS). Started by hand from the
+# Actions tab. Signing and notarisation use the repository secrets below when they are set; without them the
+# installers are unsigned (fine for testing, blocked by macOS for normal users).
+name: Build macOS installers
+
+on:
+  workflow_dispatch:
+
+jobs:
+  mac:
+    runs-on: macos-14
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run dist:mac
+        env:
+          CSC_LINK: ${{ secrets.MAC_CERT_P12_BASE64 }}
+          CSC_KEY_PASSWORD: ${{ secrets.MAC_CERT_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: somnus-macos
+          path: |
+            release/*.dmg
+            release/*.zip
+          if-no-files-found: error

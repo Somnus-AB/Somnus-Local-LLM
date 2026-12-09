@@ -1,0 +1,245 @@
+/* SPEC-PHASE3.md §20 — the engine's audit of a GOAL builder's work (AuditParts.tsx): row marker, the "Audit"
+   section of an expanded iteration and the run's Requirements card. Square corners, mono labels, Somnus tokens. */
+
+/* ───────── compact marker (iteration row / thread card) ───────── */
+.lc-rf-auditmark {
+  flex: none;
+  padding: 1px calc(5px - 0.14em) 1px 5px;
+  border: 1px solid var(--border-mid);
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.lc-rf-auditmark.is-danger {
+  border-color: color-mix(in srgb, var(--danger) 55%, transparent);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.lc-rf-auditmark.is-warning {
+  border-color: color-mix(in srgb, var(--warning) 50%, transparent);
+  color: var(--warning);
+}
+.lc-rf-auditmark.is-ok {
+  color: var(--text-faint);
+}
+
+/* the plan cell of a timeline row holds the plan text and the marker */
+.lc-rf-it-planwrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.lc-rf-it-planwrap > .lc-rf-it-plan {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* ───────── "Audit" section ───────── */
+.lc-rf-audit {
+  gap: 10px;
+}
+.lc-rf-audit-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.lc-rf-audit-penalty {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.lc-rf-audit-penalty.is-penalty {
+  color: var(--danger);
+}
+.lc-rf-audit-blocked {
+  padding: 1px calc(6px - 0.16em) 1px 6px;
+  border: 1px solid var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.lc-rf-audit-files {
+  margin-left: auto;
+}
+
+.lc-rf-findings {
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  list-style: none;
+}
+.lc-rf-finding {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  border-left: 2px solid transparent;
+}
+.lc-rf-finding + .lc-rf-finding {
+  border-top: 1px solid var(--border);
+}
+.lc-rf-finding.is-block {
+  border-left-color: var(--danger);
+}
+.lc-rf-finding.is-warn {
+  border-left-color: var(--warning);
+}
+.lc-rf-finding-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.lc-rf-sev {
+  flex: none;
+  padding: 1px calc(5px - 0.14em) 1px 5px;
+  border: 1px solid var(--border-mid);
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.lc-rf-sev.is-block {
+  border-color: color-mix(in srgb, var(--danger) 55%, transparent);
+  color: var(--danger);
+}
+.lc-rf-sev.is-warn {
+  border-color: color-mix(in srgb, var(--warning) 50%, transparent);
+  color: var(--warning);
+}
+.lc-rf-finding-kind {
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.lc-rf-finding-loc {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lc-rf-finding-msg {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.lc-rf-finding-evidence {
+  display: block;
+  max-height: 7.5em;
+  overflow: auto;
+  padding: 4px 8px;
+  background: var(--code-bg);
+  color: var(--code-text);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.lc-rf-audit-reviewer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-dashed);
+}
+.lc-rf-audit-reviewer-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.lc-rf-verdict {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.lc-rf-verdict.is-correct {
+  color: var(--success);
+}
+.lc-rf-verdict.is-issues {
+  color: var(--warning);
+}
+.lc-rf-verdict.is-broken {
+  color: var(--danger);
+}
+
+/* ───────── requirements (card + per-iteration list) ───────── */
+.lc-rf-reqlist {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lc-rf-req {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+}
+.lc-rf-req-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--border-mid);
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+}
+.lc-rf-req.is-met .lc-rf-req-chip {
+  border-color: color-mix(in srgb, var(--success) 50%, transparent);
+  color: var(--success);
+}
+.lc-rf-req.is-partial .lc-rf-req-chip {
+  border-color: color-mix(in srgb, var(--warning) 50%, transparent);
+  color: var(--warning);
+}
+.lc-rf-req.is-unmet .lc-rf-req-chip {
+  border-color: color-mix(in srgb, var(--danger) 55%, transparent);
+  color: var(--danger);
+}
+.lc-rf-req-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.lc-rf-req-evidence {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.lc-rf-reqcard-body {
+  padding: 12px 16px 14px;
+}

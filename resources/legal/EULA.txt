@@ -1,0 +1,91 @@
+SOMNUS AI DEVTOOL - END-USER LICENCE AGREEMENT AND IMPORTANT NOTICE
+
+Please read this agreement carefully. By downloading, installing, building or using the Software or its source code you accept it. If you do not accept it, do not download, install, build or use the Software.
+
+IN SHORT (the full terms below apply): Somnus AI DevTool is a free tool, provided as it is, with no warranty and no support. It runs on your computer and acts on your instructions. You alone are responsible for how you use it, for what it does on your computer and for what it produces. The authors are not liable for any damage or loss, and they do not collect any data about you. Its source code is published so that anyone can see what it does; it is not open source, and you may not sell it, redistribute it or reuse its code.
+
+1. THE PARTIES AND THE SOFTWARE
+This agreement is between you and the authors of Somnus AI DevTool ("the Authors", "we", "us"). "Somnus AI DevTool" ("the Software") is a desktop application that runs AI models on your own computer through Ollama, and provides chat, coding, document cleaning, document search (RAG), training and automation tools. "The Software" includes its installer, its source code, its documentation, its images and videos, and any copy or part of them. "You" means the person or organisation that downloads, installs, builds or uses the Software.
+
+2. FREE OF CHARGE, NO SUPPORT
+The Software is given away free of charge. We have no obligation to provide support, answer questions, fix errors, provide updates or keep the Software available. We may stop working on it at any time. We do not ask for contributions. If you send us feedback, error reports, suggestions or code, you allow us to use them freely, without payment and without any obligation to you.
+
+3. WHAT YOU MAY DO
+We give you a non-exclusive, non-transferable, revocable, royalty-free licence to download, install and use the Software on computers you own or control, for personal or business use.
+
+The source code of the Software is published so that you can check what the Software does. You may read the source code, and you may build the Software from it for your own use on computers you own or control. A copy you build yourself is covered by this agreement in the same way as the installed Software.
+
+4. WHAT YOU MAY NOT DO
+Publishing the source code does not make the Software open source. All rights that this agreement does not expressly give you stay with the Authors. In particular, you may not:
+- sell, rent, lease or sublicense the Software or any part of it, or charge others for it or for access to it;
+- distribute copies of the Software or of its source code, in original or changed form, or offer them for download anywhere else; point people to the official download page instead;
+- publish or distribute a changed version of the Software, or use its source code, or parts of it, in other software, products or services;
+- remove or change copyright or licence notices;
+- present the Software, or a changed version of it, as made, endorsed or supported by the Authors, or use the name "Somnus AI DevTool" for something else.
+
+These limits do not stop what the terms of the hosting service where the source code is published require the Authors to allow, such as viewing the code there, and they do not limit rights that the law gives you and that cannot be taken away by agreement.
+
+5. AGE AND AUTHORITY
+You must be old enough to enter into this agreement under the law of your country (and at least 18 years old where that is required). If you accept this agreement for an organisation, you confirm that you are allowed to bind it.
+
+6. ACCEPTABLE USE
+You may only use the Software lawfully and responsibly. You must not use the Software, or anything it produces, to:
+- break any law or regulation, or infringe anyone's rights, including copyright, privacy and data protection rights;
+- create, spread or run malware, or gain access to computers, accounts, networks or data without permission;
+- harass, threaten, defraud, impersonate or deceive anyone, or produce content that sexualises minors;
+- attack, overload or scrape services in breach of their terms;
+- trade, gamble or make financial decisions without your own independent judgement;
+- make decisions with legal, medical, financial or safety consequences for people without qualified human review;
+- break the licence or terms of any AI model, dataset, website, API or service you use with the Software.
+
+7. YOU ARE RESPONSIBLE FOR HOW YOU USE THE SOFTWARE
+The Software is a tool. We do not control, monitor or review what you do with it, which models you run, what data you give it or what it produces for you. You alone are responsible for:
+- every instruction you give, every action you approve or let it take automatically, and their results;
+- the data, files, documents, prompts and datasets you use with it, and having the right to use them;
+- the content, code, data and models it produces for you, and how you use, publish or share them.
+
+We are not responsible for any use or misuse of the Software or of its output, by you or by anyone else.
+
+8. IMPORTANT: THE SOFTWARE ACTS ON YOUR COMPUTER
+The Software can run commands in a terminal, read, create, edit and delete files, control a web browser, take screenshots and download files and programs on your computer, including when you ask it to work on its own. Permission modes that skip approvals ("Bypass permissions" and similar) remove the main safety check. You use these capabilities at your own risk, and you agree that:
+- you should review actions before approving them, especially commands, file deletions and changes outside the folder you intend to work in;
+- you should keep backups of important files and of any project you let the Software change;
+- you should not give it passwords, payment details or other sensitive data, and should not point it at systems you are not allowed to change.
+
+9. AI MODELS AND THEIR OUTPUT
+AI models can be wrong, incomplete, biased or out of date, and can produce code, commands, data or advice that is unsafe or does not work. Output is not professional advice of any kind (including legal, medical, financial or investment advice). Check important output before you rely on it. Cleaned data and search results from your documents can be incomplete or wrong; check them against the originals. Models you download through Ollama or otherwise are provided by third parties under their own licences and terms, which you must follow.
+
+10. CLOUD MODELS AND YOUR OWN API KEYS
+The Software comes with no API key and no paid service. If you add your own API key for a third-party service (for example Anthropic, Microsoft Azure AI Foundry or OpenAI), or use cloud models (for example names ending in ":cloud"), then your messages, files, document passages and tool results are sent to that provider. That use is between you and the provider: their terms, privacy policy and prices apply, you pay all costs they charge, and you are responsible for keeping your key safe. We are not a party to that relationship and are not responsible for those services, their availability, their output or their charges.
+
+11. YOUR DATA AND PRIVACY
+The Software stores its data (settings, chats, documents, indexes, datasets, models) on your computer. The Authors do not collect, receive or store any of your data, and the Software does not send usage data, analytics or crash reports to the Authors. Data only leaves your computer when you use a feature that needs the internet (for example downloading models or tools, web browsing, cloud models or your own API keys). You are responsible for your data, for backups and for meeting any data-protection duties that apply to the data you process.
+
+12. TRAINING
+If you train a model with the Software, you are responsible for having the right to use the data you train on and the base model you start from, and for following their licences and terms. The Software does not ship with trained models or training data. Training tools (Python packages such as PyTorch) are downloaded from their publishers when you ask for them and are subject to their own licences.
+
+13. NO WARRANTY
+THE SOFTWARE IS PROVIDED FREE OF CHARGE, "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY, SECURITY AND NON-INFRINGEMENT. WE DO NOT WARRANT THAT THE SOFTWARE WILL BE ERROR-FREE, UNINTERRUPTED, SECURE OR SAFE FOR ANY PARTICULAR USE. YOU USE IT ENTIRELY AT YOUR OWN RISK.
+
+14. LIMITATION OF LIABILITY
+TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE AUTHORS ARE NOT LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY OR CONSEQUENTIAL DAMAGES, OR FOR LOSS OF DATA, FILES, PROFITS, MONEY, REVENUE, BUSINESS OR GOODWILL, OR FOR CHARGES FROM THIRD-PARTY SERVICES, ARISING FROM OR RELATED TO THE SOFTWARE, ITS OUTPUT, OR ANY USE OR MISUSE OF EITHER, WHATEVER THE LEGAL THEORY AND EVEN IF WE WERE TOLD SUCH DAMAGE WAS POSSIBLE. BECAUSE THE SOFTWARE IS FREE, OUR TOTAL LIABILITY FOR ANY CLAIM IS LIMITED TO ZERO, OR TO THE LOWEST AMOUNT THE LAW ALLOWS. NOTHING IN THIS AGREEMENT LIMITS LIABILITY THAT CANNOT BE LIMITED BY LAW, SUCH AS LIABILITY FOR DEATH OR PERSONAL INJURY CAUSED BY NEGLIGENCE, FOR FRAUD, OR YOUR MANDATORY RIGHTS AS A CONSUMER.
+
+15. INDEMNITY
+To the extent permitted by law, you agree to defend and compensate the Authors for claims, losses and costs (including reasonable legal fees) brought by others that arise from your use or misuse of the Software or its output, or from your breach of this agreement or of the law.
+
+16. THIRD-PARTY COMPONENTS, SERVICES AND NAMES
+The Software includes open-source components, such as Electron, React, node-pty and others. Each keeps its own licence, which applies to that component. Their notices are listed in Settings -> About -> Third-party notices and in the THIRD-PARTY-NOTICES.txt file installed with the Software. The Software is independent: it is not made, endorsed or supported by Ollama, Anthropic, Microsoft, OpenAI or any other company whose products or models it can work with. Their names are used only to describe compatibility and belong to their owners.
+
+17. UPDATES AND CHANGES
+We may release new versions with changed or removed features, or none at all. We may update this agreement; the version shown when you install a new version applies to that version.
+
+18. ENDING THIS AGREEMENT
+You may stop using and uninstall the Software at any time. This licence ends automatically if you break it. Sections 6, 7 and 9 to 20 continue to apply after it ends.
+
+19. GENERAL
+This is the whole agreement between you and the Authors about the Software. If any part of it cannot be enforced, that part applies as far as the law allows and the rest stays in force. If we do not enforce a term, we do not give up the right to enforce it later. You may not transfer this agreement. Nothing in it creates a partnership, employment or agency.
+
+20. GOVERNING LAW
+This agreement is governed by the law of the country where the Authors are established, without regard to its conflict-of-law rules. If you are a consumer, you also keep the protection of the mandatory rules of the country where you live.
+
+By clicking "I Agree" during setup, or by downloading, building or using the Software or its source code, you confirm that you have read and accept this agreement.

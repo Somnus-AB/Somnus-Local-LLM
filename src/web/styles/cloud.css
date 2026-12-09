@@ -1,0 +1,257 @@
+/* Settings → Cloud models (components/settings/CloudModelsSection.tsx). */
+
+.lc-cloud-intro,
+.lc-cloud-help {
+  margin: 0 0 10px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.lc-cloud-help {
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.lc-cloud-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: var(--warning);
+  font-size: 12.5px;
+  line-height: 1.5;
+  background: var(--warning-soft);
+}
+
+.lc-cloud-warning svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.lc-cloud-error,
+.lc-cloud-ok {
+  margin: 8px 0;
+  padding: 6px 9px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.lc-cloud-error {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.lc-cloud-ok {
+  color: var(--success);
+  background: var(--success-soft);
+}
+
+.lc-cloud-list {
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.lc-cloud-card {
+  margin-bottom: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  opacity: 0.7;
+}
+
+.lc-cloud-card[data-enabled] {
+  opacity: 1;
+}
+
+.lc-cloud-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.lc-cloud-card-name {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.lc-cloud-card-meta {
+  overflow: hidden;
+  color: var(--text-dim);
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.lc-cloud-card-key {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+}
+
+.lc-cloud-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  color: var(--success);
+  font-size: 11px;
+  background: var(--success-soft);
+}
+
+.lc-cloud-badge.is-warn {
+  color: var(--warning);
+  background: var(--warning-soft);
+}
+
+.lc-cloud-models {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.lc-cloud-models code {
+  padding: 2px 6px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+
+.lc-cloud-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.lc-cloud-actions .lc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.lc-cloud-switch {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+}
+
+.lc-cloud-spacer {
+  flex: 1;
+}
+
+.lc-cloud-presets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+}
+
+.lc-cloud-presets-label {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lc-cloud-preset {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  background: var(--bg-elevated);
+  cursor: pointer;
+}
+
+.lc-cloud-preset:hover {
+  border-color: var(--border-hover);
+}
+
+.lc-cloud-preset-title {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.lc-cloud-preset-desc {
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.lc-cloud-form {
+  padding: 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--bg-elevated);
+}
+
+.lc-cloud-form h4 {
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.lc-cloud-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.lc-cloud-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.lc-cloud-grid label.is-wide {
+  grid-column: 1 / -1;
+}
+
+.lc-cloud-grid input,
+.lc-cloud-grid select,
+.lc-cloud-grid textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 7px 9px;
+  border: 1px solid var(--border-input);
+  border-radius: 6px;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  background: var(--bg-input);
+}
+
+.lc-cloud-grid textarea {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  resize: vertical;
+}

@@ -1,0 +1,149 @@
+{
+  "name": "localclaude",
+  "version": "0.2.0",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Somnus AI DevTool authors",
+  "description": "Somnus AI DevTool: chat, coding agent and model training on your own local models (Ollama)",
+  "type": "module",
+  "main": "electron/main.mjs",
+  "scripts": {
+    "dev": "concurrently -k -n server,web -c blue,magenta \"tsx watch src/server/index.ts\" \"vite\"",
+    "build": "vite build && node scripts/build-server.mjs",
+    "start": "npm run build && node dist/server/index.js --open",
+    "serve": "node dist/server/index.js",
+    "desktop": "npm run build && electron .",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "e2e": "tsx tests/e2e/run-e2e.ts",
+    "dist:win": "npm run build && node scripts/third-party-notices.mjs && node scripts/dist-win.mjs",
+    "dist:mac": "npm run build && node scripts/third-party-notices.mjs && node scripts/dist-mac.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/headless": "^6.0.0",
+    "@xterm/xterm": "^6.0.0",
+    "clsx": "^2.1.1",
+    "diff": "^9.0.0",
+    "express": "^5.2.1",
+    "fast-glob": "^3.3.3",
+    "highlight.js": "^11.12.0",
+    "lucide-react": "^1.45.0",
+    "node-pty": "1.1.0",
+    "playwright-core": "^1.63.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "react-markdown": "^10.1.0",
+    "rehype-highlight": "^7.0.2",
+    "remark-gfm": "^4.0.1",
+    "unpdf": "2.2.3",
+    "ws": "^8.21.3",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
+    "zustand": "^5.0.15"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.5.1",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/ws": "^8.18.1",
+    "@vitejs/plugin-react": "^6.1.1",
+    "concurrently": "^10.0.5",
+    "electron": "^44.3.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.13",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.0",
+    "vitest": "^5.0.0"
+  },
+  "build": {
+    "appId": "technology.somnus.aidevtool",
+    "productName": "Somnus AI DevTool",
+    "copyright": "Copyright (c) 2026 the Somnus AI DevTool authors",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "!dist/**/*.map",
+      "electron/**/*",
+      "resources/**/*",
+      "python/**/*",
+      "!python/**/__pycache__/**",
+      "!**/*.pyc",
+      "package.json"
+    ],
+    "asar": true,
+    "asarUnpack": [
+      "**/node-pty/**/*",
+      "python/**/*",
+      "resources/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "electron/icon.ico",
+      "requestedExecutionLevel": "asInvoker",
+      "signExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Somnus AI DevTool",
+      "uninstallDisplayName": "Somnus AI DevTool",
+      "installerIcon": "electron/icon.ico",
+      "uninstallerIcon": "electron/icon.ico",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "Somnus-AI-DevTool-Setup-${version}.${ext}",
+      "license": "resources/legal/EULA.txt",
+      "include": "build/installer.nsh"
+    },
+    "publish": null,
+    "compression": "maximum",
+    "electronLanguages": [
+      "en-US"
+    ],
+    "npmRebuild": false,
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "category": "public.app-category.developer-tools",
+      "icon": "electron/icon.png",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist"
+    },
+    "dmg": {
+      "artifactName": "Somnus-AI-DevTool-${version}-${arch}.${ext}"
+    }
+  }
+}

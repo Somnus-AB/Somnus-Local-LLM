@@ -1,0 +1,115 @@
+/* Connection-lost banner (SPEC-PHASE3 §1.4) — Somnus HUD style: square, 1px border, mono uppercase tracking.
+   It floats just below the 56 px header row (never over the header's title, model picker or panel buttons). */
+
+.lc-connection-banner {
+  position: fixed;
+  top: calc(var(--header-height, 56px) + 10px);
+  left: 50%;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: calc(100vw - 24px);
+  min-width: 0;
+  padding: 7px 7px 7px 14px;
+  border: 1px solid var(--border-strong, rgba(255, 255, 255, 0.22));
+  border-radius: 0;
+  background: var(--bg-elevated, #111111);
+  color: var(--text, #ffffff);
+  font-family: var(--font-mono, 'Geist Mono Variable', 'Geist Mono', 'Cascadia Code', Consolas, monospace);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: var(--eyebrow-tracking, 0.2em);
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  animation: lc-connection-banner-in 180ms ease-out both;
+}
+
+.lc-connection-banner-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  background: var(--danger, #ff6b6b);
+  box-shadow: 0 0 10px var(--danger, #ff6b6b);
+  animation: lc-connection-banner-pulse 1.4s ease-in-out infinite;
+}
+
+.lc-connection-banner-title {
+  flex: none;
+  font-weight: 600;
+}
+
+.lc-connection-banner-meta {
+  flex: none;
+  color: var(--text-faint, rgba(255, 255, 255, 0.32));
+  font-variant-numeric: tabular-nums;
+}
+
+.lc-connection-banner-detail {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-muted, rgba(255, 255, 255, 0.5));
+  text-overflow: ellipsis;
+}
+
+.lc-connection-banner-retry {
+  flex: none;
+  padding: 5px 12px;
+  border: 1px solid var(--border-strong, rgba(255, 255, 255, 0.22));
+  border-radius: 0;
+  background: transparent;
+  color: var(--text, #ffffff);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+  transition:
+    border-color 120ms ease,
+    background 120ms ease;
+}
+.lc-connection-banner-retry::after {
+  content: ' →';
+}
+.lc-connection-banner-retry:hover {
+  border-color: currentColor;
+  background: var(--bg-hover, rgba(255, 255, 255, 0.04));
+}
+.lc-connection-banner-retry:focus-visible {
+  outline: 1px solid var(--text, #ffffff);
+  outline-offset: 2px;
+}
+
+@keyframes lc-connection-banner-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lc-connection-banner-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (max-width: 760px) {
+  .lc-connection-banner-meta,
+  .lc-connection-banner-detail {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lc-connection-banner,
+  .lc-connection-banner-dot {
+    animation: none;
+  }
+}
